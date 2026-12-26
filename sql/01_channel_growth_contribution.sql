@@ -1,5 +1,4 @@
 -- 01 渠道单季增长拆解：同比、环比、占比、对主营增长贡献(pp)，并与解析层交叉核验
--- 增长贡献(pp) = (本季该渠道收入 - 去年同季该渠道收入) / 去年同季主营收入合计 * 100
 WITH ch AS (
     SELECT fiscal_year, quarter, fiscal_year * 4 + quarter AS qseq,
            quarter_key, item_std, revenue_quarter_wan,

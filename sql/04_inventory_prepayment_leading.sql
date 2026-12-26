@@ -5,10 +5,8 @@ WITH bs_q AS (
     FROM v_quarterly_financials q
     WHERE q.inventory_end_wan IS NOT NULL
 )
--- 单独输出全部可得时点，并给 Q1 末时点对齐当年 Q2 同比
 SELECT
-    b.quarter_key,
-    b.quarter,
+    b.quarter_key, b.quarter,
     ROUND(b.inventory_end_wan, 2) AS inventory_end_wan,
     ROUND(b.contract_liab_end_wan, 2) AS contract_liab_end_wan,
     ROUND(b.contract_liab_end_wan / NULLIF(b.revenue_total_wan, 0), 3) AS contract_liab_to_quarter_rev,

@@ -1,4 +1,4 @@
--- 04b Q1 末打款蓄水指标（合同负债）对当年 Q2 收入的先行指示对照（n=4，描述性小样本，不作因果宣称）
+-- 04b Q1 末打款蓄水指标（合同负债）对当年 Q2 收入的先行指示对照（描述性小样本，不作因果宣称）
 WITH bs_q1 AS (
     SELECT fiscal_year, contract_liab_end_wan, inventory_end_wan
     FROM v_quarterly_financials
