@@ -1,0 +1,20 @@
+# Raw filings (copyright & size: reproduce via src/download_cninfo.py)
+data/raw/*.pdf
+data/raw/*.tmp
+
+# Local databases / caches / generated run logs
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.streamlit/secrets.toml
+
+# OS files
+.DS_Store
+Thumbs.db
