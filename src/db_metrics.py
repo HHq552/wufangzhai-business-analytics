@@ -1,7 +1,7 @@
 """DuckDB SQL 指标层执行器。
 
 将清洗后的 CSV 注册为 DuckDB 视图，执行 `sql/*.sql` 中的分析查询，
-把结果写入 `data/processed/metrics/*.csv`。
+把结果写入 `data/processed/metrics/*.csv`（随仓库一起提交，面试官无需安装 DuckDB 也可直接查看 SQL 产出）。
 并对关键 SQL 计算结果与 Python 解析层指标做数值一致性交叉核验。
 """
 from __future__ import annotations
@@ -66,19 +66,21 @@ def main() -> None:
         df.to_csv(out_path, index=False, encoding="utf-8-sig")
         print(f"[SQL] {sf.name:42s} -> {out_path.relative_to(ROOT)} shape={df.shape}")
 
+    # 跨引擎交叉核验：SQL 计算同比与增长贡献 vs Python 解析层数值
     m01 = pd.read_csv(METRICS_DIR / "01_channel_growth_contribution.csv")
     sub = m01.dropna(subset=["yoy_pct_sql", "yoy_pct_parsed_ref"])
     max_yoy_diff = (sub["yoy_pct_sql"] - sub["yoy_pct_parsed_ref"]).abs().max()
     sub2 = m01.dropna(subset=["growth_contribution_pp_sql", "growth_contribution_pp_ref"])
     max_c_diff = (sub2["growth_contribution_pp_sql"] - sub2["growth_contribution_pp_ref"]).abs().max()
     print(f"SQL vs Python 交叉核验: 同比最大差={max_yoy_diff:.6f} pp, 增长贡献最大差={max_c_diff:.6f} pp")
-    assert max_yoy_diff < 0.01
-    assert max_c_diff < 0.01
+    assert max_yoy_diff < 0.01, f"同比交叉核验差异过大: {max_yoy_diff}"
+    assert max_c_diff < 0.01, f"增长贡献交叉核验差异过大: {max_c_diff}"
 
+    # 重分类桥方向误判校验：朴素同比为正、可比同比为负
     b05 = pd.read_csv(METRICS_DIR / "05_unit_cost_restatement_bridge.csv")
     naive_y = float(b05.loc[0, "apparent_yoy_naive_pct"])
     true_y = float(b05.loc[0, "true_comparable_yoy_pct"])
-    assert naive_y > 4 and true_y < 0
+    assert naive_y > 4 and true_y < 0, f"重分类方向误判信号异常: naive={naive_y}, true={true_y}"
     print(f"重分类还原校验: 2022粽子单位成本表观同比 {naive_y:+.2f}% vs 还原后真实可比同比 {true_y:+.2f}%")
     con.close()
 

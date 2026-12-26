@@ -1,0 +1,31 @@
+{
+  "holiday_calendar": {
+    "method": "lunardate 天文历法计算农历五月初五（端午）、八月十五（中秋）、正月初一（春节）对应公历日期",
+    "duanwu_days_before_q2_end_definition": "Q2最后一日（6月30日）减去端午公历日期（天），数值越大代表端午越早、Q2内确认收入缓冲越长",
+    "shift_yoy_days_definition": "今年节日公历年内日序(doy)减去年节日公历年内日序：正数代表比去年推迟，负数代表比去年提前（如2026端午+19天、2025端午-11天）",
+    "gov_holiday_reference_urls": [
+      "https://www.gov.cn/zhengce/content/202410/content_6986382.htm",
+      "https://www.gov.cn/zhengce/content/202511/content_7047099.htm"
+    ]
+  },
+  "open_meteo_weather": {
+    "source": "Open-Meteo Historical Weather API",
+    "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.75&longitude=120.75&start_date=2019-01-01&end_date=2026-12-20&daily=temperature_2m_mean%2Cprecipitation_sum&timezone=Asia%2FShanghai",
+    "license": "CC BY 4.0 (Weather data by Open-Meteo.com)",
+    "location": "浙江省嘉兴市（五芳斋总部所在地）30.75N, 120.75E",
+    "start_date": "2019-01-01",
+    "end_date": "2026-12-20",
+    "rows": 2911,
+    "fetched_at_utc8": "2026-12-26 21:04:14",
+    "status": "fetched_live_and_cached"
+  },
+  "nbs_price_10day": {
+    "source": "国家统计局《流通领域重要生产资料市场价格变动情况》旬报（公开网页）",
+    "index_url": "https://www.stats.gov.cn/sj/zxfb/",
+    "articles_matched": 5,
+    "rows": 10,
+    "coverage_period": "2026-09-21 至 2026-12-20",
+    "limitations": "统计局索引页主要展示近期发布，历史分页索引不纳入完整抓取；粳稻米非糯米、外三元生猪非分割肉采购价；不插值伪造缺失旬次，仅作方向性代理参考。",
+    "fetched_at_utc8": "2026-12-26 21:04:21"
+  }
+}

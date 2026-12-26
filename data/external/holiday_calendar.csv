@@ -1,0 +1,9 @@
+﻿fiscal_year,spring_festival_date,spring_festival_doy,spring_festival_shift_yoy_days,duanwu_date,duanwu_doy,duanwu_days_before_q2_end,duanwu_shift_yoy_days,midautumn_date,midautumn_quarter,midautumn_in_q3_flag,midautumn_in_q4_flag,midautumn_shift_yoy_days,midautumn_days_before_q3_end,gov_holiday_notice_url
+2019,2019-02-05,36,-11,2019-06-07,158,23,-11,2019-09-13,3,1,0,-11,17.0,
+2020,2020-01-25,25,-11,2020-06-25,177,5,19,2020-10-01,4,0,1,19,,
+2021,2021-02-12,43,18,2021-06-14,165,16,-12,2021-09-21,3,1,0,-11,9.0,
+2022,2022-02-01,32,-11,2022-06-03,154,27,-11,2022-09-10,3,1,0,-11,20.0,
+2023,2023-01-22,22,-10,2023-06-22,173,8,19,2023-09-29,3,1,0,19,1.0,
+2024,2024-02-10,41,19,2024-06-10,162,20,-11,2024-09-17,3,1,0,-11,13.0,
+2025,2025-01-29,29,-12,2025-05-31,151,30,-11,2025-10-06,4,0,1,18,,https://www.gov.cn/zhengce/content/202410/content_6986382.htm
+2026,2026-02-17,48,19,2026-06-19,170,11,19,2026-09-25,3,1,0,-11,5.0,https://www.gov.cn/zhengce/content/202511/content_7047099.htm

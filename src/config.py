@@ -104,6 +104,7 @@ def to_float(value: Any) -> float:
     neg = s.startswith("(") and s.endswith(")")
     s = s.strip("()")
     s = s.replace(",", "").replace("%", "").replace("元", "").replace("吨", "")
+    # 若单元格因 PDF 错位粘连多个数字，只在首段匹配数值（调用方应先确保按列取值）
     m = re.search(r"[-+]?\d+(?:\.\d+)?", s)
     if not m:
         return np.nan
@@ -158,7 +159,7 @@ def setup_matplotlib():
         "axes.unicode_minus": False,
         "figure.dpi": 130,
         "savefig.dpi": 150,
-        "svg.fonttype": "path",
+        "svg.fonttype": "path",  # 转曲路径，保证 GitHub/他人电脑无中文字体时仍完美显示
         "axes.spines.top": False,
         "axes.spines.right": False,
         "axes.grid": True,
@@ -171,6 +172,7 @@ def setup_matplotlib():
         "font.size": 10,
     })
     sns.set_theme(style="whitegrid", rc={"grid.linestyle": "--", "grid.alpha": 0.22})
+    # 再次覆盖字体（set_theme 会重置部分 rcParams）
     plt.rcParams["font.sans-serif"] = chosen + ["DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
     plt.rcParams["svg.fonttype"] = "path"
@@ -178,9 +180,9 @@ def setup_matplotlib():
 
 
 PALETTE = {
-    "粽子系列": "#B5482D",
-    "月饼系列": "#D99B26",
-    "餐食系列": "#4C7C78",
+    "粽子系列": "#B5482D",   # 朱红（粽子粽叶/节庆红）
+    "月饼系列": "#D99B26",   # 桂黄
+    "餐食系列": "#4C7C78",   # 青绿
     "蛋制品、糕点及其他": "#8A7CA5",
     "连锁门店": "#2F5D62",
     "电子商务": "#D9822B",

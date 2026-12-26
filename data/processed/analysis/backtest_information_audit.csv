@@ -1,0 +1,16 @@
+﻿target_quarter_key,as_of_quarter_end,n_known_single_quarters,last_known_quarter,last_known_lag_quarters,yoy_of_last_known_available,t_minus_4_available,in_official_backtest_set
+2023Q1,2023-03-31,12,2021Q4,5,True,False,False
+2023Q2,2023-06-30,15,2023Q1,1,True,False,False
+2023Q3,2023-09-30,18,2023Q2,1,True,True,True
+2023Q4,2023-12-31,19,2023Q3,1,True,True,True
+2024Q1,2024-03-31,19,2023Q3,2,True,True,True
+2024Q2,2024-06-30,21,2024Q1,1,True,True,True
+2024Q3,2024-09-30,22,2024Q2,1,True,True,True
+2024Q4,2024-12-31,23,2024Q3,1,True,True,True
+2025Q1,2025-03-31,23,2024Q3,2,True,True,True
+2025Q2,2025-06-30,25,2025Q1,1,True,True,True
+2025Q3,2025-09-30,26,2025Q2,1,True,True,True
+2025Q4,2025-12-31,27,2025Q3,1,True,True,True
+2026Q1,2026-03-31,27,2025Q3,2,True,True,True
+2026Q2,2026-06-30,29,2026Q1,1,True,True,True
+2026Q3,2026-09-30,30,2026Q2,1,True,True,True
